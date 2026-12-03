@@ -1,0 +1,51 @@
+# wait for n8n
+n8n version: 3.4.3   date: 2026-12-03
+
+## Experiment A: does a link scanner (no human click) resume a paused approval?
+Expected for a SAFE design: execution stays 'waiting' after every probe.
+
+## Experiment V: which actions change workflow versionId
+   execution 20 of step 7 recorded workflowVersionId=74c34e24-2a5d-4326-a0d7-ee9ec777c31a
+   execution 21 of step 8c recorded workflowVersionId=03a0bca8-51d0-457f-a94e-e4ca8eb820fa and output decision='edited while active'
+   editor PATCH with a STALE versionId -> accepted
+
+## Summary
+test                    probe           http  execution_after  verdict
+A1 send-and-wait        HEAD            200   waiting -        PASS
+A1 send-and-wait        GET-no-UA       200   waiting -        PASS
+A1 send-and-wait        GET-curl-UA     200   waiting -        PASS
+A1 send-and-wait        GET-bot-UA      200   waiting -        PASS
+A1 send-and-wait        GET-teams-UA    200   waiting -        PASS
+A1 send-and-wait        GET-browser-UA  200   success true     FAIL(expected waiting)
+A2 wait GET             HEAD            404   waiting -        PASS
+A2 wait GET             GET-no-UA       200   success approve  FAIL(expected waiting)
+A2 wait GET             GET-curl-UA     200   success approve  FAIL(expected waiting)
+A2 wait GET             GET-bot-UA      200   success approve  FAIL(expected waiting)
+A2 wait GET             GET-teams-UA    200   success approve  FAIL(expected waiting)
+A2 wait GET             GET-browser-UA  200   success approve  FAIL(expected waiting)
+B confirm page link     HEAD            404   waiting -        PASS
+B confirm page link     GET-no-UA       200   waiting -        PASS
+B confirm page link     GET-curl-UA     200   waiting -        PASS
+B confirm page link     GET-bot-UA      200   waiting -        PASS
+B confirm page link     GET-teams-UA    200   waiting -        PASS
+B confirm page link     GET-browser-UA  200   waiting -        PASS
+B raw resume URL        HEAD            404   waiting -        PASS
+B raw resume URL        GET-browser-UA  404   waiting -        PASS
+B human clicks Approve  POST form       200   success approve  PASS
+step                                                    versionId                             activeVersionId                       changed_vs_previous
+1 created via public API                                e94f6ad5-9a7a-45c1-a136-21780ea53553  -                                     -
+2 read again (GET)                                      e94f6ad5-9a7a-45c1-a136-21780ea53553  -                                     no
+3 PUT identical body (no change)                        e94f6ad5-9a7a-45c1-a136-21780ea53553  -                                     no
+4 PUT real change (agent edit)                          74c34e24-2a5d-4326-a0d7-ee9ec777c31a  -                                     YES
+5 PUT rename only                                       74c34e24-2a5d-4326-a0d7-ee9ec777c31a  -                                     no
+6 activate (publish)                                    74c34e24-2a5d-4326-a0d7-ee9ec777c31a  74c34e24-2a5d-4326-a0d7-ee9ec777c31a  no
+7 production run                                        74c34e24-2a5d-4326-a0d7-ee9ec777c31a  74c34e24-2a5d-4326-a0d7-ee9ec777c31a  no
+8 PUT real change while active                          03a0bca8-51d0-457f-a94e-e4ca8eb820fa  03a0bca8-51d0-457f-a94e-e4ca8eb820fa  YES
+8b PUT real change while active, publishIfActive=false  3cf1f540-f317-49d4-8c91-914239ee52a9  03a0bca8-51d0-457f-a94e-e4ca8eb820fa  YES
+8c production run after draft-only edit                 3cf1f540-f317-49d4-8c91-914239ee52a9  03a0bca8-51d0-457f-a94e-e4ca8eb820fa  no
+9 deactivate                                            3cf1f540-f317-49d4-8c91-914239ee52a9  -                                     no
+10 editor PATCH, no change                              3cf1f540-f317-49d4-8c91-914239ee52a9  -                                     no
+11 editor PATCH, real change                            514e32a2-13b1-47fb-8249-27cb95dd95ff  -                                     YES
+12 after stale PATCH attempt                            7fa3811c-87d1-4fa6-8daa-393d729db823  -                                     YES
+PASS lines: 15   FAIL lines: 6
+raw results in results/run-20261203T234715Z/

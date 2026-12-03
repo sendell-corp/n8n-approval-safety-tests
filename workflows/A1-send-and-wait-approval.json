@@ -1,0 +1,103 @@
+{
+  "name": "A1 send-and-wait approval",
+  "nodes": [
+    {
+      "id": "n-wh",
+      "name": "Start",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "a1-start",
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "a1-start",
+        "responseMode": "onReceived",
+        "options": {}
+      }
+    },
+    {
+      "id": "n-saw",
+      "name": "Send and wait",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        220,
+        0
+      ],
+      "webhookId": "saw-a1",
+      "credentials": {
+        "smtp": {
+          "id": "__SMTP_CRED_ID__",
+          "name": "mailpit (local)"
+        }
+      },
+      "parameters": {
+        "operation": "sendAndWait",
+        "fromEmail": "n8n@test.local",
+        "toEmail": "approver@test.local",
+        "subject": "Approval needed (A1)",
+        "message": "Please approve or decline.",
+        "responseType": "approval",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "n-set",
+      "name": "Decision",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "decision",
+              "value": "={{ $json.data.approved }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Send and wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send and wait": {
+      "main": [
+        [
+          {
+            "node": "Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

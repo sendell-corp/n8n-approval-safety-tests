@@ -1,0 +1,62 @@
+{
+  "name": "B2 confirm page (GET shows a form, changes nothing)",
+  "nodes": [
+    {
+      "id": "n-wh",
+      "name": "Start",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "b-confirm",
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "b-confirm",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "n-resp",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ (()=>{ const r=$json.query.r||''; const ok=r.startsWith('http://localhost:5678/webhook-waiting/'); const esc=s=>s.replace(/&/g,'&amp;').replace(/\"/g,'&quot;').replace(/</g,'&lt;'); return ok ? '<!doctype html><html><body><h1>Confirm approval</h1><p>Nothing has been approved yet.</p><form method=\"post\" action=\"'+esc(r)+'\"><button name=\"decision\" value=\"approve\">Approve</button> <button name=\"decision\" value=\"reject\">Reject</button></form></body></html>' : '<p>Invalid link</p>'; })() }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

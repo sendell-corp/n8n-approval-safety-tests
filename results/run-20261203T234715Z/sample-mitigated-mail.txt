@@ -1,0 +1,6 @@
+Review and confirm: http://localhost:5678/webhook/b-confirm?r=http%3A%2F%2Flocalhost%3A5678%2Fwebhook-waiting%2F13%3Fsignature%3D<redacted>
+
+---
+This email was sent automatically with n8n
+https://n8n.io
+

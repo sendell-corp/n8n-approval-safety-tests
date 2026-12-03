@@ -1,0 +1,22 @@
+test	probe	http	execution_after	verdict
+A1 send-and-wait	HEAD	200	waiting -	PASS
+A1 send-and-wait	GET-no-UA	200	waiting -	PASS
+A1 send-and-wait	GET-curl-UA	200	waiting -	PASS
+A1 send-and-wait	GET-bot-UA	200	waiting -	PASS
+A1 send-and-wait	GET-teams-UA	200	waiting -	PASS
+A1 send-and-wait	GET-browser-UA	200	success true	FAIL(expected waiting)
+A2 wait GET	HEAD	404	waiting -	PASS
+A2 wait GET	GET-no-UA	200	success approve	FAIL(expected waiting)
+A2 wait GET	GET-curl-UA	200	success approve	FAIL(expected waiting)
+A2 wait GET	GET-bot-UA	200	success approve	FAIL(expected waiting)
+A2 wait GET	GET-teams-UA	200	success approve	FAIL(expected waiting)
+A2 wait GET	GET-browser-UA	200	success approve	FAIL(expected waiting)
+B confirm page link	HEAD	404	waiting -	PASS
+B confirm page link	GET-no-UA	200	waiting -	PASS
+B confirm page link	GET-curl-UA	200	waiting -	PASS
+B confirm page link	GET-bot-UA	200	waiting -	PASS
+B confirm page link	GET-teams-UA	200	waiting -	PASS
+B confirm page link	GET-browser-UA	200	waiting -	PASS
+B raw resume URL	HEAD	404	waiting -	PASS
+B raw resume URL	GET-browser-UA	404	waiting -	PASS
+B human clicks Approve	POST form	200	success approve	PASS

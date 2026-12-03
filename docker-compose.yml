@@ -1,0 +1,23 @@
+# Throwaway test lab: n8n + Mailpit (SMTP catcher). Ports bound to localhost only.
+name: n8n-approval-safety-tests
+services:
+  n8n:
+    image: n8nio/n8n:${N8N_VERSION:-3.4.3}
+    ports: ["127.0.0.1:5678:5678"]
+    environment:
+      - N8N_HOST=localhost
+      - WEBHOOK_URL=http://localhost:5678/
+      - N8N_SECURE_COOKIE=false
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_VERSION_NOTIFICATIONS_ENABLED=false
+      - N8N_PERSONALIZATION_ENABLED=false
+      - NODE_OPTIONS=--max-old-space-size=512
+    mem_limit: 900m
+    networks: [lab]
+  mailpit:
+    image: axllent/mailpit:${MAILPIT_VERSION:-v1.34.1}
+    ports: ["127.0.0.1:8025:8025"]
+    mem_limit: 100m
+    networks: [lab]
+networks:
+  lab: {}

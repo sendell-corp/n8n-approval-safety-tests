@@ -1,0 +1,15 @@
+step	versionId	activeVersionId	changed_vs_previous
+1 created via public API	e94f6ad5-9a7a-45c1-a136-21780ea53553	-	-
+2 read again (GET)	e94f6ad5-9a7a-45c1-a136-21780ea53553	-	no
+3 PUT identical body (no change)	e94f6ad5-9a7a-45c1-a136-21780ea53553	-	no
+4 PUT real change (agent edit)	74c34e24-2a5d-4326-a0d7-ee9ec777c31a	-	YES
+5 PUT rename only	74c34e24-2a5d-4326-a0d7-ee9ec777c31a	-	no
+6 activate (publish)	74c34e24-2a5d-4326-a0d7-ee9ec777c31a	74c34e24-2a5d-4326-a0d7-ee9ec777c31a	no
+7 production run	74c34e24-2a5d-4326-a0d7-ee9ec777c31a	74c34e24-2a5d-4326-a0d7-ee9ec777c31a	no
+8 PUT real change while active	03a0bca8-51d0-457f-a94e-e4ca8eb820fa	03a0bca8-51d0-457f-a94e-e4ca8eb820fa	YES
+8b PUT real change while active, publishIfActive=false	3cf1f540-f317-49d4-8c91-914239ee52a9	03a0bca8-51d0-457f-a94e-e4ca8eb820fa	YES
+8c production run after draft-only edit	3cf1f540-f317-49d4-8c91-914239ee52a9	03a0bca8-51d0-457f-a94e-e4ca8eb820fa	no
+9 deactivate	3cf1f540-f317-49d4-8c91-914239ee52a9	-	no
+10 editor PATCH, no change	3cf1f540-f317-49d4-8c91-914239ee52a9	-	no
+11 editor PATCH, real change	514e32a2-13b1-47fb-8249-27cb95dd95ff	-	YES
+12 after stale PATCH attempt	7fa3811c-87d1-4fa6-8daa-393d729db823	-	YES

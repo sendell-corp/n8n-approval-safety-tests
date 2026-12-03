@@ -1,0 +1,6 @@
+.env
+*.log
+.DS_Store
+# new local runs; the committed reference run is kept on purpose
+results/run-*/
+!results/run-20261203T234715Z/
